@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guía de Backlog — Flow Q2 2026</title>
+<title>Guía de carga de iniciativas — Flow Q3 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -23,7 +23,6 @@
     --oyo: #D4537E;
     --core: #7F77DD;
     --host: #888780;
-    --biaf: #D85A30;
     --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
     --radius: 10px;
   }
@@ -61,520 +60,240 @@
     margin-bottom: 18px;
     border: 1px solid var(--green-mid);
   }
+  .badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
-  .badge::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--green);
-  }
-
-  h1 {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 10px;
-    line-height: 1.2;
-  }
-
+  h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 10px; line-height: 1.2; }
   h1 .accent { color: var(--green); }
+  .subtitle { color: var(--text-secondary); font-size: 15px; max-width: 560px; }
 
-  .subtitle {
-    color: var(--text-secondary);
-    font-size: 15px;
-    max-width: 560px;
-  }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 64px 80px; }
+  section { margin-bottom: 52px; }
 
-  main {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 48px 64px 80px;
-  }
-
-  section { margin-bottom: 56px; }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
+  .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
   .section-num {
-    width: 26px; height: 26px;
-    border-radius: 6px;
-    background: var(--green);
-    color: white;
-    font-size: 12px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 26px; height: 26px; border-radius: 6px;
+    background: var(--green); color: white;
+    font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
-
   h2 { font-size: 18px; font-weight: 600; color: var(--text); }
-
   p { color: var(--text-secondary); margin-bottom: 16px; font-size: 14px; }
 
   .divider { border: none; border-top: 1px solid var(--border); margin: 0 0 48px; }
 
   code {
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    color: #15803d;
-    padding: 1px 6px;
-    border-radius: 4px;
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    background: #f0fdf4; border: 1px solid #bbf7d0; color: #15803d;
+    padding: 1px 6px; border-radius: 4px;
   }
 
-  /* LEVELS TABLE */
-  .levels-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    background: var(--white);
-    border-radius: var(--radius);
-    overflow: hidden;
+  /* FLUJO */
+  .flow-strip {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px;
     box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border);
-    margin-top: 8px;
+    display: flex; align-items: flex-start; gap: 0;
   }
+  .flow-node {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    flex: 1; text-align: center;
+  }
+  .flow-bubble {
+    background: var(--green-light); border: 1px solid var(--green-mid);
+    border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; font-weight: 600; color: var(--green-dark);
+    white-space: nowrap; width: 100%;
+  }
+  .flow-bubble.dark {
+    background: var(--green); color: white; border-color: var(--green-dark);
+  }
+  .flow-sub { font-size: 11px; color: var(--text-muted); line-height: 1.3; max-width: 110px; }
+  .flow-arrow { color: var(--green); font-size: 18px; opacity: 0.4; padding: 0 6px; flex-shrink: 0; margin-top: 10px; }
 
-  .levels-table th {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+  /* EXCEL TABLE */
+  .excel-table {
+    width: 100%; border-collapse: collapse;
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border); font-size: 13px;
+  }
+  .excel-table th {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 10px 14px;
+    background: #fafafa; border-bottom: 1px solid var(--border);
+  }
+  .excel-table td { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  .excel-table tr:last-child td { border-bottom: none; }
+  .excel-table tr:hover td { background: #fafffe; }
+
+  .field-name {
+    font-family: 'DM Mono', monospace; font-size: 12px;
+    font-weight: 500; color: var(--text); white-space: nowrap;
+  }
+  .field-desc { color: var(--text-secondary); font-size: 13px; line-height: 1.4; }
+  .field-rule {
+    font-size: 12px; font-family: 'DM Mono', monospace;
     color: var(--text-muted);
-    text-align: left;
-    padding: 10px 16px;
-    background: #fafafa;
-    border-bottom: 1px solid var(--border);
   }
-
-  .levels-table td {
-    padding: 14px 16px;
-    border-bottom: 1px solid #f3f4f6;
-    vertical-align: top;
+  .field-badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 4px;
   }
+  .fb-required { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+  .fb-optional { background: #f3f4f6; color: #6b7280; border: 1px solid var(--border); }
+  .fb-auto { background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-mid); }
 
-  .levels-table tr:last-child td { border-bottom: none; }
-
-  .level-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--text);
-  }
-
-  .level-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .level-desc { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
-
-  .horizon-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    background: #f3f4f6;
-    color: #4b5563;
-    border: 1px solid var(--border);
-    padding: 2px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-
-  .owner-tag {
-    font-size: 12px;
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  /* ROW HIGHLIGHTS */
-  .levels-table tr.stream-row td { background: #fafffe; }
-  .levels-table tr.squad-row td { background: #fafafa; }
-
-  /* TEST BLOCK */
+  /* TEST */
   .test-block {
-    background: var(--white);
-    border: 1.5px solid var(--green);
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    margin: 8px 0 20px;
+    background: var(--white); border: 1.5px solid var(--green);
+    border-radius: var(--radius); padding: 22px 26px;
     box-shadow: var(--shadow-sm);
   }
-
-  .test-block .test-q {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.4;
-    margin-bottom: 20px;
-    padding-left: 16px;
-    border-left: 3px solid var(--green);
+  .test-q {
+    font-size: 16px; font-weight: 600; color: var(--text);
+    line-height: 1.4; margin-bottom: 18px;
+    padding-left: 14px; border-left: 3px solid var(--green);
   }
-
-  .test-answers {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .test-answer {
-    border-radius: 8px;
-    padding: 14px 16px;
-    border: 1px solid;
-  }
-
-  .test-answer.yes {
-    background: var(--green-light);
-    border-color: var(--green-mid);
-  }
-
-  .test-answer.no {
-    background: #fff7ed;
-    border-color: #fed7aa;
-  }
-
-  .test-answer .ans-label {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
+  .test-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .test-answer { border-radius: 8px; padding: 13px 16px; border: 1px solid; }
+  .test-answer.yes { background: var(--green-light); border-color: var(--green-mid); }
+  .test-answer.no { background: #fff7ed; border-color: #fed7aa; }
+  .test-answer .ans-label { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
   .test-answer.yes .ans-label { color: var(--green-dark); }
   .test-answer.no .ans-label { color: #c2410c; }
-
-  .test-answer .ans-desc {
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
+  .test-answer .ans-desc { font-size: 12px; line-height: 1.4; }
   .test-answer.yes .ans-desc { color: #2d6a52; }
   .test-answer.no .ans-desc { color: #78350f; }
 
   /* EXAMPLES */
-  .examples { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
-
-  .example-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-  }
-
+  .examples { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .example-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
   .example-card .ex-header {
-    padding: 12px 18px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #fafafa;
+    padding: 10px 16px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; background: #fafafa;
   }
-
-  .ex-status {
-    font-size: 13px;
-    font-weight: 600;
-  }
-
+  .ex-status { font-size: 13px; font-weight: 600; }
   .ex-status.good { color: #16a34a; }
   .ex-status.bad { color: #dc2626; }
-  .ex-status.ok { color: var(--green-dark); }
-
-  .ex-title {
-    font-size: 13px;
-    color: var(--text-secondary);
+  .ex-title { font-size: 13px; color: var(--text-secondary); }
+  .example-card .ex-body { padding: 12px 16px; display: flex; flex-direction: column; gap: 7px; }
+  .ex-item { display: flex; gap: 10px; align-items: flex-start; }
+  .ex-icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .ex-key {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+    flex-shrink: 0; margin-top: 2px;
   }
-
-  .example-card .ex-body {
-    padding: 14px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .ex-item {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .ex-item .ex-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
-
-  .ex-item .ex-key {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 2px 7px;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  .ex-item .ex-text {
-    font-size: 13px;
-    color: var(--text);
-    flex: 1;
-    line-height: 1.4;
-  }
-
-  .ex-item .ex-verdict {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
+  .ex-text { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
+  .ex-verdict { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
   .verdict-ok { background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-mid); }
   .verdict-epic { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
   .verdict-bau { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
 
   /* CALLOUT */
   .callout {
-    border-radius: 8px;
-    padding: 14px 18px;
-    margin: 16px 0;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    font-size: 13px;
+    border-radius: 8px; padding: 13px 18px; margin: 16px 0;
+    display: flex; gap: 12px; align-items: flex-start; font-size: 13px;
   }
-
   .callout.info { background: var(--green-light); border: 1px solid var(--green-mid); color: #1a4d3a; }
   .callout.warning { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
   .callout.action { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
-  .callout-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+  .callout-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
   .callout p { margin: 0; color: inherit; font-size: 13px; }
   .callout strong { color: inherit; }
 
-  /* RULES GRID */
-  .rules-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 20px 0;
+  /* LEVELS */
+  .levels-table {
+    width: 100%; border-collapse: collapse; font-size: 13px;
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border);
   }
-
-  .rule-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    box-shadow: var(--shadow-sm);
+  .levels-table th {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--text-muted);
+    text-align: left; padding: 10px 14px;
+    background: #fafafa; border-bottom: 1px solid var(--border);
   }
-
-  .rule-card .rule-icon { font-size: 20px; margin-bottom: 8px; }
-  .rule-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-  .rule-card p { font-size: 13px; color: var(--text-secondary); margin: 0; }
+  .levels-table td { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  .levels-table tr:last-child td { border-bottom: none; }
+  .levels-table tr.stream-row td { background: #fafffe; }
+  .levels-table tr.squad-row td { background: #fafafa; }
+  .level-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; }
+  .level-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .horizon-tag {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    background: #f3f4f6; color: #4b5563; border: 1px solid var(--border);
+    padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+  }
+  .owner-tag { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
 
   /* STEPS */
   .steps-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    margin-top: 20px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); margin-top: 16px;
   }
-
-  .step {
-    display: flex;
-    gap: 16px;
-    padding: 16px 20px;
-    border-bottom: 1px solid #f3f4f6;
-  }
+  .step { display: flex; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #f3f4f6; }
   .step:last-child { border-bottom: none; }
-
   .step-num {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: var(--green-light);
-    border: 1.5px solid var(--green-mid);
-    color: var(--green-dark);
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--green-light); border: 1.5px solid var(--green-mid);
+    color: var(--green-dark); font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
   }
+  .step h3 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .step p { font-size: 12px; margin: 0; }
 
-  .step h3 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
-  .step p { font-size: 13px; margin: 0; }
-
-  /* EXAMPLE TABS */
-  .tab-bar {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
+  .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  .rule-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow-sm);
   }
+  .rule-card .rule-icon { font-size: 18px; margin-bottom: 7px; }
+  .rule-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+  .rule-card p { font-size: 12px; color: var(--text-secondary); margin: 0; }
 
+  /* TABS */
+  .tab-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
   .tab-btn {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 7px 16px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    background: var(--white);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    font-size: 13px; font-weight: 500; padding: 6px 14px;
+    border-radius: 20px; border: 1.5px solid var(--border);
+    background: var(--white); color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
   }
-
   .tab-btn:hover { border-color: var(--green); color: var(--green); }
   .tab-btn.active { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
-
   .tab-btn .team-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
   /* CHAIN */
-  .chain-wrap {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-  }
-
-  .chain-header {
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: #fafafa;
-  }
-
+  .chain-wrap { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .chain-header { padding: 12px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: #fafafa; }
   .chain-header .ch-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-  .chain-header .ch-title { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
-  .chain-header .ch-key {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    background: var(--bg);
-    padding: 2px 8px;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-  }
-
-  .chain-body { padding: 20px; }
-
-  .cn { display: flex; gap: 14px; }
-  .cn-left { display: flex; flex-direction: column; align-items: center; width: 20px; flex-shrink: 0; }
-  .cn-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 16px; flex-shrink: 0; z-index: 1; border: 2px solid white; box-shadow: 0 0 0 1.5px currentColor; }
-  .cn-line { width: 1.5px; flex: 1; min-height: 20px; opacity: 0.2; margin-top: 3px; }
-  .cn-right { flex: 1; padding-bottom: 14px; }
-  .cn-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; }
-
-  .cn-ticket {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .tk-key {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 7px;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
-
-  .tk-summary { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
-
-  .tk-status {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
+  .chain-header .ch-title { font-size: 13px; font-weight: 600; color: var(--text); flex: 1; }
+  .chain-header .ch-key { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); background: var(--bg); padding: 2px 8px; border-radius: 4px; border: 1px solid var(--border); }
+  .chain-body { padding: 18px 20px; }
+  .cn { display: flex; gap: 12px; }
+  .cn-left { display: flex; flex-direction: column; align-items: center; width: 18px; flex-shrink: 0; }
+  .cn-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 14px; flex-shrink: 0; z-index: 1; border: 2px solid white; box-shadow: 0 0 0 1.5px currentColor; }
+  .cn-line { width: 1.5px; flex: 1; min-height: 18px; opacity: 0.2; margin-top: 3px; }
+  .cn-right { flex: 1; padding-bottom: 12px; }
+  .cn-tag { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .cn-ticket { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; display: flex; align-items: flex-start; gap: 8px; }
+  .tk-key { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; margin-top: 1px; }
+  .tk-summary { font-size: 12px; color: var(--text); flex: 1; line-height: 1.4; }
+  .tk-status { font-family: 'DM Mono', monospace; font-size: 10px; padding: 2px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
   .st-ip { background: #d1fae5; color: #065f46; }
   .st-ref { background: #fef3c7; color: #92400e; }
   .st-pend { background: #f3f4f6; color: #6b7280; border: 1px solid var(--border); }
-
-  .cn-link-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .cn-link-tag { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); margin-top: 5px; display: flex; align-items: center; gap: 5px; }
   .cn-link-tag::before { content: '↳'; }
-  .lt-manual { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 1px 7px; border-radius: 3px; font-size: 10px; }
-  .lt-native { background: var(--green-light); border: 1px solid var(--green-mid); color: var(--green-dark); padding: 1px 7px; border-radius: 3px; font-size: 10px; }
+  .lt-manual { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 1px 6px; border-radius: 3px; font-size: 10px; }
+  .lt-native { background: var(--green-light); border: 1px solid var(--green-mid); color: var(--green-dark); padding: 1px 6px; border-radius: 3px; font-size: 10px; }
 
-  /* TEAM TABLE */
-  .team-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-    background: var(--white);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border);
-  }
-
-  .team-table th {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-align: left;
-    padding: 10px 16px;
-    background: #fafafa;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .team-table td { padding: 12px 16px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
-  .team-table tr:last-child td { border-bottom: none; }
-
-  .team-name { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--text); }
-
-  .chip { font-family: 'DM Mono', monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; display: inline-block; margin: 2px; }
-  .chip-green { background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-mid); }
-  .chip-grey { background: #f3f4f6; color: #4b5563; border: 1px solid var(--border); }
-
-  footer {
-    border-top: 1px solid var(--border);
-    background: var(--white);
-    padding: 20px 64px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
+  footer { border-top: 1px solid var(--border); background: var(--white); padding: 18px 64px; display: flex; justify-content: space-between; align-items: center; }
   footer span { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); }
   .footer-logo { display: flex; align-items: center; gap: 8px; }
   .footer-logo .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
@@ -584,7 +303,7 @@
     main { padding: 32px 20px 60px; }
     h1 { font-size: 24px; }
     .rules-grid, .test-answers { grid-template-columns: 1fr; }
-    footer { padding: 20px 24px; flex-direction: column; gap: 6px; }
+    footer { padding: 18px 24px; flex-direction: column; gap: 6px; }
   }
 </style>
 </head>
@@ -592,54 +311,138 @@
 
 <header>
   <div class="header-inner">
-    <div class="badge">Prod Ops · Flow Q2 2026</div>
-    <h1>Guía de <span class="accent">backlog</span></h1>
-    <p class="subtitle">Cómo crear y linkear el trabajo en Jira — desde el bloque de trabajo hasta las historias de squad.</p>
+    <div class="badge">Prod Ops · Flow Q3 2026</div>
+    <h1>Guía de carga de <span class="accent">iniciativas</span></h1>
+    <p class="subtitle">Todo lo que necesitás saber para completar el Excel y linkear tu trabajo en Jira.</p>
   </div>
 </header>
 
 <main>
 
-  <!-- 01 LOS NIVELES -->
+  <!-- 01 FLUJO -->
   <section>
     <div class="section-header">
       <div class="section-num">1</div>
-      <h2>Los cuatro niveles</h2>
+      <h2>El flujo</h2>
     </div>
+    <div class="flow-strip">
+      <div class="flow-node">
+        <div class="flow-bubble dark">Completás el Excel</div>
+        <div class="flow-sub">Hipótesis, campos y fechas</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-bubble">Flow Agent</div>
+        <div class="flow-sub">Crea los FPRs en Jira automáticamente</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-bubble">FPR en Jira</div>
+        <div class="flow-sub">Tickets creados en el proyecto FPR</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">
+        <div class="flow-bubble">Vos linkeás</div>
+        <div class="flow-sub">Épicas e historias en los tableros intermedios y de squad</div>
+      </div>
+    </div>
+    <div class="callout info" style="margin-top: 14px;">
+      <span class="callout-icon">📌</span>
+      <p>Completá el Excel con tus iniciativas del Q — el Flow Agent las carga automáticamente en Jira como FPRs. Lo único que vas a tener que hacer en Jira es linkear cada FPR con las épicas e historias donde está el trabajo real.</p>
+    </div>
+  </section>
 
-    <table class="levels-table">
+  <hr class="divider">
+
+  <!-- 02 EXCEL -->
+  <section>
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>Cómo completar el Excel</h2>
+    </div>
+    <p>Un campo incompleto o mal completado puede generar un FPR mal cargado. Revisá cada campo antes de enviar.</p>
+
+    <table class="excel-table">
       <thead>
         <tr>
-          <th>Nivel</th>
-          <th>Qué es</th>
-          <th>Horizonte</th>
-          <th>Dueño</th>
+          <th>Campo</th>
+          <th>Qué poner</th>
+          <th>Reglas</th>
+          <th>Ejemplo</th>
         </tr>
       </thead>
       <tbody>
-        <tr class="stream-row">
-          <td><div class="level-badge"><div class="level-dot" style="background:#6366f1"></div>Bloque de trabajo</div></td>
-          <td><div class="level-desc">Agrupador estratégico que <strong>consolida todas las iniciativas de un mismo tema. Es el nivel en el que se planifica el roadmap</strong> — permite ver qué apuestas está haciendo el producto, cómo se distribuye la capacidad entre temas, y qué tan alineado está el esfuerzo con los OKRs.</div></td>
-          <td><span class="horizon-tag">3–12 meses</span></td>
-          <td><div class="owner-tag">PO de Stream</div></td>
+        <tr>
+          <td><span class="field-name">Issue Type</span></td>
+          <td><span class="field-desc">Iniciativa o Discovery</span></td>
+          <td><span class="field-rule">Iniciativa = compromiso de entrega. Discovery = exploración de viabilidad.</span></td>
+          <td><span class="field-rule">Iniciativa</span></td>
         </tr>
-        <tr class="stream-row">
-          <td><div class="level-badge"><div class="level-dot" style="background:var(--green)"></div>Iniciativa / Discovery</div></td>
-          <td><div class="level-desc">Compromiso del equipo respecto a qué problema u oportunidad va a trabajar durante el Q, con un acuerdo de alcance o camino de solución. En el caso de discoveries, para entender viabilidad. Va al <strong>FPR</strong>.</div></td>
-          <td><span class="horizon-tag">1–3 meses</span></td>
-          <td><div class="owner-tag">PO de Stream</div></td>
+        <tr>
+          <td><span class="field-name">Equipo Owner</span></td>
+          <td><span class="field-desc">Tu equipo</span></td>
+          <td><span class="field-rule">Dispositivos · Playback · CyC · OyO · Core · Host</span></td>
+          <td><span class="field-rule">Playback</span></td>
         </tr>
-        <tr class="squad-row">
-          <td><div class="level-badge"><div class="level-dot" style="background:#f59e0b"></div>Épica</div></td>
-          <td><div class="level-desc">Entrega técnica o funcional que contribuye a una iniciativa.</div></td>
-          <td><span class="horizon-tag">Dentro del Q</span></td>
-          <td><div class="owner-tag">PO de Squad</div></td>
+        <tr>
+          <td><span class="field-name">KR / Component</span></td>
+          <td><span class="field-desc">KR que impacta la iniciativa</span></td>
+          <td><span class="field-rule">1.1 Parque · 1.2 Stickiness · 2.1 NPS · 2.2 CES · 2.3 MTTR</span></td>
+          <td><span class="field-rule">2.1 NPS</span></td>
         </tr>
-        <tr class="squad-row">
-          <td><div class="level-badge"><div class="level-dot" style="background:#6b7280"></div>Historia</div></td>
-          <td><div class="level-desc">Unidad mínima de trabajo. Una tarea del sprint.</div></td>
-          <td><span class="horizon-tag">≤ 1 sprint</span></td>
-          <td><div class="owner-tag">PO de Squad</div></td>
+        <tr>
+          <td><span class="field-name">Theme</span></td>
+          <td><span class="field-desc">Theme estratégico al que pertenece</span></td>
+          <td><span class="field-rule">Platform Next · Navegación intuitiva · Momentos críticos · Un Flow cada vez más Personal · Hub de entretenimiento · BAU</span></td>
+          <td><span class="field-rule">Momentos críticos</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Bloque de trabajo</span></td>
+          <td><span class="field-desc">Bloque estratégico del Q al que pertenece</span></td>
+          <td><span class="field-rule">22 bloques del Q + Sin bloque para BAU y deuda técnica</span></td>
+          <td><span class="field-rule">Chromecast</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Año-Q</span></td>
+          <td><span class="field-desc">Trimestre al que pertenece</span></td>
+          <td><span class="field-rule">Formato: 2026-Q3</span></td>
+          <td><span class="field-rule">2026-Q3</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Prioridad</span></td>
+          <td><span class="field-desc">Nivel de prioridad según la matriz</span></td>
+          <td><span class="field-rule">P0 · P1 · P2 · P3 — según volumen de clientes afectados × certeza del impacto</span></td>
+          <td><span class="field-rule">High (P1)</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Summary</span></td>
+          <td><span class="field-desc">Título corto y descriptivo de la iniciativa</span></td>
+          <td><span class="field-rule">Ej: "[Bloque] — Descripción breve". Sin jerga técnica.</span></td>
+          <td><span class="field-rule">[Chromecast] Mejorar experiencia de senders fase 2</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Hipótesis</span></td>
+          <td><span class="field-desc">"Si resolvemos X, lograremos Y porque Z"</span></td>
+          <td><span class="field-rule">≤ 200 caracteres. Problema u oportunidad concreta, no descripción técnica.</span></td>
+          <td><span class="field-rule">Si mejoramos la experiencia del sender en móvil, reduciremos los detractores NPS asociados a fallas de casting.</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Outcome</span></td>
+          <td><span class="field-desc">Un solo KPI o hito a mover</span></td>
+          <td><span class="field-rule">Formato: <code>Aumentar/Reducir [KPI]</code> o <code>Cumplir hito [X]</code> para enablers</span></td>
+          <td><span class="field-rule">Reducir detractores NPS asociados a Chromecast</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Baseline start date</span></td>
+          <td><span class="field-desc">Fecha estimada de inicio</span></td>
+          <td><span class="field-rule">Formato: DD/MM/YYYY</span></td>
+          <td><span class="field-rule">01/07/2026</span></td>
+        </tr>
+        <tr>
+          <td><span class="field-name">Baseline end date</span></td>
+          <td><span class="field-desc">Fecha de cierre comprometida</span></td>
+          <td><span class="field-rule">Formato: DD/MM/YYYY · Debe caer dentro del Q3 (1 jul – 30 sep)</span></td>
+          <td><span class="field-rule">31/08/2026</span></td>
         </tr>
       </tbody>
     </table>
@@ -647,30 +450,28 @@
 
   <hr class="divider">
 
-  <!-- 02 EL TEST -->
+  <!-- 03 TEST -->
   <section>
     <div class="section-header">
-      <div class="section-num">2</div>
-      <h2>Cómo saber si algo es una iniciativa</h2>
+      <div class="section-num">3</div>
+      <h2>¿Esto es una iniciativa o una épica?</h2>
     </div>
-    <p>Antes de crear un FPR, hacete esta pregunta:</p>
 
     <div class="test-block">
       <div class="test-q">¿Genera un impacto propio y medible, o depende de otro FPR para generar valor?</div>
       <div class="test-answers">
         <div class="test-answer yes">
-          <div class="ans-label">✅ Sí</div>
-          <div class="ans-desc">Es una iniciativa. Va al FPR con bloque de trabajo asignado.</div>
+          <div class="ans-label">✅ Impacto propio</div>
+          <div class="ans-desc">Es una iniciativa. Va al Excel → FPR con bloque de trabajo asignado.</div>
         </div>
         <div class="test-answer no">
-          <div class="ans-label">❌ No</div>
-          <div class="ans-desc">Es una épica. Va al tablero intermedio, linkeada al FPR correspondiente.</div>
+          <div class="ans-label">❌ Depende de otro FPR</div>
+          <div class="ans-desc">Es una épica. Va al tablero intermedio, linkeada al FPR del que depende. No va al Excel.</div>
         </div>
       </div>
     </div>
 
     <div class="examples">
-
       <div class="example-card">
         <div class="ex-header">
           <span class="ex-status good">✅ Iniciativa — tiene impacto propio</span>
@@ -680,13 +481,13 @@
           <div class="ex-item">
             <div class="ex-icon">✅</div>
             <span class="ex-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1839</span>
-            <span class="ex-text">Mejorar experiencia de senders (Android / iOS / Webclient) — el usuario nota la diferencia al emitir contenido.</span>
+            <span class="ex-text">Mejorar experiencia de senders — el usuario nota la diferencia al emitir contenido.</span>
             <span class="ex-verdict verdict-ok">Iniciativa</span>
           </div>
           <div class="ex-item">
             <div class="ex-icon">✅</div>
             <span class="ex-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1841</span>
-            <span class="ex-text">Agregar métricas Loggly y optimizar observabilidad — el negocio puede reaccionar más rápido ante fallas.</span>
+            <span class="ex-text">Agregar métricas Loggly — el negocio puede reaccionar más rápido ante fallas.</span>
             <span class="ex-verdict verdict-ok">Iniciativa</span>
           </div>
         </div>
@@ -701,105 +502,51 @@
           <div class="ex-item">
             <div class="ex-icon">❌</div>
             <span class="ex-key" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">FPR-1840</span>
-            <span class="ex-text">Actualizar plugin Youbora — el usuario no lo percibe, es una mejora interna de medición. Solo tiene sentido junto a FPR-1841.</span>
+            <span class="ex-text">Actualizar plugin Youbora — mejora interna de medición. Solo tiene sentido junto a FPR-1841.</span>
             <span class="ex-verdict verdict-epic">Épica</span>
           </div>
-          <div class="ex-item" style="padding-top: 4px; padding-left: 24px;">
-            <span style="font-size:12px;color:var(--text-muted);">→ Debería vivir como épica dentro de FPR-1841, linkeada al FPR, no como ticket propio.</span>
+          <div class="ex-item" style="padding-left: 22px;">
+            <span style="font-size:12px;color:var(--text-muted);">→ Debería vivir como épica dentro de FPR-1841, no como ticket propio en el Excel.</span>
           </div>
         </div>
       </div>
 
       <div class="example-card">
         <div class="ex-header">
-          <span class="ex-status ok">📦 BAU</span>
+          <span class="ex-status ok" style="color: #5b21b6;">📦 BAU</span>
           <span class="ex-title">Trabajo operativo recurrente</span>
         </div>
         <div class="ex-body">
           <div class="ex-item">
             <div class="ex-icon">📌</div>
-            <span class="ex-text">Todo el trabajo operativo recurrente debe estar en el FPR. Cómo agruparlo queda a criterio del PO de Stream — puede ser un ticket por tipo de trabajo, uno por squad, o uno general. Lo que no es negociable es que esté declarado en el FPR con <strong>Bloque = Sin bloque</strong>.</span>
-            <span class="ex-verdict verdict-bau">FPR obligatorio</span>
+            <span class="ex-text">Todo el trabajo operativo recurrente debe estar en el Excel. Cómo agruparlo queda a criterio del PO de Stream. Lo que no es negociable es que esté declarado con <strong>Bloque = Sin bloque</strong>.</span>
+            <span class="ex-verdict verdict-bau">En el Excel</span>
           </div>
         </div>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- 03 JERARQUÍA -->
-  <section>
-    <div class="section-header">
-      <div class="section-num">3</div>
-      <h2>La jerarquía en Jira</h2>
-    </div>
-    <p>Así se conectan los niveles dentro de Jira:</p>
-
-    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;box-shadow:var(--shadow-sm);margin-bottom:16px;">
-      <div style="display:flex;flex-direction:column;gap:0;">
-
-        <div style="display:flex;gap:0;align-items:stretch;">
-          <div style="width:36px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
-            <div style="width:12px;height:12px;border-radius:50%;background:var(--green);margin-top:18px;border:2px solid white;box-shadow:0 0 0 2px var(--green);flex-shrink:0;"></div>
-            <div style="width:2px;flex:1;background:var(--green);opacity:0.2;min-height:16px;"></div>
-          </div>
-          <div style="flex:1;background:var(--green-light);border:1px solid var(--green-mid);border-radius:8px;padding:14px 18px;margin:4px 0;">
-            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-dark);margin-bottom:3px;">Nivel 1 — FPR</div>
-            <div style="font-size:14px;font-weight:600;color:var(--green-dark);margin-bottom:4px;">Flow Product Roadmap</div>
-            <div style="font-size:12px;color:#2d6a52;">Una iniciativa o discovery por ticket. Incluye bloque de trabajo, KR y equipo responsable.</div>
-            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:11px;background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;padding:3px 10px;border-radius:20px;">↗ is parent of → hacia el intermedio</div>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:0;align-items:stretch;">
-          <div style="width:36px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
-            <div style="width:12px;height:12px;border-radius:50%;background:#f59e0b;margin-top:18px;border:2px solid white;box-shadow:0 0 0 2px #f59e0b;flex-shrink:0;"></div>
-            <div style="width:2px;flex:1;background:#f59e0b;opacity:0.2;min-height:16px;"></div>
-          </div>
-          <div style="flex:1;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:14px 18px;margin:4px 0;">
-            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#b45309;margin-bottom:3px;">Nivel 2 — Intermedio</div>
-            <div style="font-size:14px;font-weight:600;color:#92400e;margin-bottom:4px;">Tablero intermedio del equipo</div>
-            <div style="font-size:12px;color:#78350f;">Épicas que descomponen la iniciativa. CYC · CTI2 · PD2 · SOYO · SP · HOSTW · HOSTM</div>
-            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:5px;font-family:'DM Mono',monospace;font-size:11px;background:#fef9c3;color:#713f12;border:1px solid #fde047;padding:3px 10px;border-radius:20px;">↗ parent nativo o "is parent of" → hacia el squad</div>
-          </div>
-        </div>
-
-        <div style="display:flex;gap:0;align-items:stretch;">
-          <div style="width:36px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
-            <div style="width:12px;height:12px;border-radius:50%;background:#6b7280;margin-top:18px;border:2px solid white;box-shadow:0 0 0 2px #6b7280;flex-shrink:0;"></div>
-          </div>
-          <div style="flex:1;background:#f9fafb;border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:4px 0;">
-            <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;margin-bottom:3px;">Nivel 3 — Squad</div>
-            <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;">Tableros de squad</div>
-            <div style="font-size:12px;color:var(--text-secondary);">Historias, tasks y bugs. El parent apunta a la épica del intermedio correspondiente.</div>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
   <hr class="divider">
 
-  <!-- 04 CÓMO LINKEAR -->
+  <!-- 04 LINKEO -->
   <section>
     <div class="section-header">
       <div class="section-num">4</div>
-      <h2>Cómo hacer el vínculo en Jira</h2>
+      <h2>Una vez creados los FPRs: cómo linkear</h2>
     </div>
+    <p>El Agent crea los FPRs. Vos conectás cada FPR con las épicas e historias donde está el trabajo real.</p>
 
     <div class="rules-grid">
       <div class="rule-card">
         <div class="rule-icon">🔗</div>
         <h3>FPR → Intermedio</h3>
-        <p>Siempre con <code>is parent of</code> (issue link manual). FPR es company-managed, por lo que el parent nativo no está disponible desde este nivel.</p>
+        <p>Siempre con <code>is parent of</code>. FPR es company-managed — el parent nativo no está disponible desde este nivel.</p>
       </div>
       <div class="rule-card">
         <div class="rule-icon">🧬</div>
         <h3>Intermedio → Squad</h3>
-        <p>Usar <strong>parent nativo</strong> si el tablero es team-managed. Usar <code>is parent of</code> si es company-managed. El parent nativo es la opción preferida.</p>
+        <p>Usar <strong>parent nativo</strong> si el tablero es team-managed. Usar <code>is parent of</code> si es company-managed.</p>
       </div>
     </div>
 
@@ -807,29 +554,22 @@
       <div class="step">
         <div class="step-num">1</div>
         <div>
-          <h3>Identificar el FPR correspondiente</h3>
-          <p>Cada iniciativa del Q tiene su ticket en el proyecto FPR. Verificar que tenga el campo <strong>Bloque de trabajo</strong> asignado.</p>
+          <h3>Verificar que el FPR tenga el campo Bloque de trabajo asignado</h3>
+          <p>El Agent lo completa con lo que pusiste en el Excel. Verificar que sea correcto.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
           <h3>Desde el FPR, crear el vínculo hacia el intermedio</h3>
-          <p>Click en <strong>Link</strong> dentro del FPR → seleccionar tipo <code>is parent of</code> → buscar la épica intermedia en CYC / CTI2 / PD2 / SOYO / SP / HOSTW / HOSTM.</p>
+          <p>Click en <strong>Link</strong> dentro del FPR → tipo <code>is parent of</code> → buscar la épica en CYC / CTI2 / PD2 / SOYO / SP / HOSTW / HOSTM.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
           <h3>Verificar que la épica intermedia tenga sus historias como children</h3>
-          <p>En tableros next-gen el campo <strong>Parent</strong> de cada historia apunta a la épica. En company-managed usar <code>is parent of</code> desde la épica hacia las historias.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div>
-          <h3>Verificar el campo "Bloque de trabajo" en el FPR</h3>
-          <p>El FPR debe tener asignado el bloque correcto. Para el trabajo operativo y BAU, el bloque es <code>Sin bloque</code>.</p>
+          <p>En tableros next-gen: campo <strong>Parent</strong> de cada historia apunta a la épica. En company-managed: usar <code>is parent of</code>.</p>
         </div>
       </div>
     </div>
@@ -837,13 +577,12 @@
 
   <hr class="divider">
 
-  <!-- 05 EJEMPLOS POR EQUIPO -->
+  <!-- 05 EJEMPLOS -->
   <section>
     <div class="section-header">
       <div class="section-num">5</div>
       <h2>Ejemplos de cadena completa por equipo</h2>
     </div>
-    <p>Una iniciativa activa por equipo. El objetivo es replicar esta cadena en el resto de los FPRs del Q.</p>
 
     <div class="tab-bar">
       <button class="tab-btn active" data-team="CYC" onclick="showTab('CYC')"><span class="team-dot" style="background:var(--cyc)"></span>Catálogo</button>
@@ -857,50 +596,18 @@
     <!-- CYC -->
     <div class="tab-content active" id="tab-CYC">
       <div class="chain-wrap">
-        <div class="chain-header">
-          <div class="ch-dot" style="background:var(--cyc)"></div>
-          <div class="ch-title">Nueva Arquitectura y Rediseño Flow — Despliegue productivo (TV)</div>
-          <div class="ch-key">Ejemplo modelo ✓</div>
-        </div>
+        <div class="chain-header"><div class="ch-dot" style="background:var(--cyc)"></div><div class="ch-title">Nueva Arquitectura y Rediseño Flow — Despliegue productivo (TV)</div><div class="ch-key">Ejemplo modelo ✓</div></div>
         <div class="chain-body">
-          <div class="cn">
-            <div class="cn-left"><div class="cn-dot" style="color:var(--green)"></div><div class="cn-line" style="background:var(--green)"></div></div>
-            <div class="cn-right">
-              <div class="cn-tag">Nivel 1 — FPR</div>
-              <div class="cn-ticket">
-                <span class="tk-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1824</span>
-                <span class="tk-summary">[Nueva Arquitectura y Rediseño Flow] - Despliegue productivo (TV)</span>
-                <span class="tk-status st-ip">IN PROGRESS</span>
-              </div>
-              <div class="cn-link-tag"><span class="lt-manual">is parent of</span> vínculo manual desde FPR</div>
-            </div>
-          </div>
-          <div class="cn">
-            <div class="cn-left"><div class="cn-dot" style="color:var(--cyc)"></div><div class="cn-line" style="background:var(--cyc)"></div></div>
-            <div class="cn-right">
-              <div class="cn-tag">Nivel 2 — Intermedio (CYC)</div>
-              <div class="cn-ticket">
-                <span class="tk-key" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">CYC-718</span>
-                <span class="tk-summary">Bugs bloqueantes salida nueva home STV</span>
-                <span class="tk-status st-ip">IN PROGRESS</span>
-              </div>
-              <div class="cn-link-tag"><span class="lt-native">parent nativo</span> jerarquía next-gen en tableros NSF</div>
-            </div>
-          </div>
-          <div class="cn">
-            <div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div>
-            <div class="cn-right">
-              <div class="cn-tag">Nivel 3 — Squad (NSF1)</div>
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">NSF1-874</span><span class="tk-summary">[STV] Search: stripe "otros títulos" sin datos</span><span style="font-size:11px;color:var(--text-muted);font-family:'DM Mono',monospace;flex-shrink:0;">Bug</span></div>
-                <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">NSF1-867</span><span class="tk-summary">[STV] Pérdida de foco al presionar DPAD izquierdo</span><span style="font-size:11px;color:var(--text-muted);font-family:'DM Mono',monospace;flex-shrink:0;">Bug</span></div>
-                <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">NSF1-756</span><span class="tk-summary">[STV] No se visualizan imágenes en asset foco landscape</span><span style="font-size:11px;color:var(--text-muted);font-family:'DM Mono',monospace;flex-shrink:0;">Bug</span></div>
-              </div>
-            </div>
-          </div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--green)"></div><div class="cn-line" style="background:var(--green)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 1 — FPR</div><div class="cn-ticket"><span class="tk-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1824</span><span class="tk-summary">[Nueva Arquitectura y Rediseño Flow] - Despliegue productivo (TV)</span><span class="tk-status st-ip">IN PROGRESS</span></div><div class="cn-link-tag"><span class="lt-manual">is parent of</span> vínculo manual desde FPR</div></div></div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--cyc)"></div><div class="cn-line" style="background:var(--cyc)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (CYC)</div><div class="cn-ticket"><span class="tk-key" style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;">CYC-718</span><span class="tk-summary">Bugs bloqueantes salida nueva home STV</span><span class="tk-status st-ip">IN PROGRESS</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> jerarquía next-gen en tableros NSF</div></div></div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (NSF1)</div><div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">NSF1-874</span><span class="tk-summary">[STV] Search: stripe "otros títulos" sin datos</span><span style="font-size:10px;color:var(--text-muted);font-family:'DM Mono',monospace;flex-shrink:0;">Bug</span></div>
+            <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">NSF1-867</span><span class="tk-summary">[STV] Pérdida de foco al presionar DPAD izquierdo</span><span style="font-size:10px;color:var(--text-muted);font-family:'DM Mono',monospace;flex-shrink:0;">Bug</span></div>
+            <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">NSF1-756</span><span class="tk-summary">[STV] No se visualizan imágenes en asset foco landscape</span><span style="font-size:10px;color:var(--text-muted);font-family:'DM Mono',monospace;flex-shrink:0;">Bug</span></div>
+          </div></div></div>
         </div>
       </div>
-      <div class="callout info" style="margin-top:12px;"><div class="callout-icon">⭐</div><p>Esta es la <strong>cadena de referencia</strong> — completa de punta a punta y el modelo a replicar.</p></div>
+      <div class="callout info" style="margin-top:10px;"><div class="callout-icon">⭐</div><p>Cadena de referencia — completa de punta a punta. FPR → CYC via <code>is parent of</code> · NSF1 → CYC via parent nativo.</p></div>
     </div>
 
     <!-- DISPO -->
@@ -909,15 +616,15 @@
         <div class="chain-header"><div class="ch-dot" style="background:var(--dispo)"></div><div class="ch-title">Reducción de Alto Jointime en Sagemcom</div><div class="ch-key">FPR-1809</div></div>
         <div class="chain-body">
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--green)"></div><div class="cn-line" style="background:var(--green)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 1 — FPR</div><div class="cn-ticket"><span class="tk-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1809</span><span class="tk-summary">Reducción de Alto Jointime en Sagemcom</span><span class="tk-status st-ip">DONE</span></div><div class="cn-link-tag"><span class="lt-manual">is parent of</span> desde FPR hacia épica en PD2</div></div></div>
-          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--dispo)"></div><div class="cn-line" style="background:var(--dispo)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (PD2)</div><div class="cn-ticket"><span class="tk-key" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">PD2-273</span><span class="tk-summary">Pruebas y Análisis sobre alto jointime Sagemcom</span><span class="tk-status st-ip">DONE</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> hacia tableros STB</div></div></div>
-          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (STB)</div><div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--dispo)"></div><div class="cn-line" style="background:var(--dispo)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (PD2)</div><div class="cn-ticket"><span class="tk-key" style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;">PD2-273</span><span class="tk-summary">Pruebas y Análisis sobre alto jointime Sagemcom</span><span class="tk-status st-ip">DONE</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> hacia tablero STB</div></div></div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (STB)</div><div style="display:flex;flex-direction:column;gap:5px;">
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">STB-2119</span><span class="tk-summary">Prueba con nueva EB para análisis de jointime</span><span class="tk-status st-ip">DONE</span></div>
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">STB-2169</span><span class="tk-summary">Prueba EB1 con fix de dns + pegadas</span><span class="tk-status st-ip">DONE</span></div>
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">STB-2185</span><span class="tk-summary">Prueba fix de Jointime con TC 11</span><span class="tk-status st-ip">DONE</span></div>
           </div></div></div>
         </div>
       </div>
-      <div class="callout info" style="margin-top:12px;"><div class="callout-icon">✅</div><p>Cadena completa — FPR linkeado a épica en PD2 via <code>is parent of</code>, con historias en STB apuntando a PD2-273 via parent nativo.</p></div>
+      <div class="callout info" style="margin-top:10px;"><div class="callout-icon">✅</div><p>FPR-1809 → PD2-273 via <code>is parent of</code> · STB → PD2-273 via parent nativo.</p></div>
     </div>
 
     <!-- PB -->
@@ -927,14 +634,14 @@
         <div class="chain-body">
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--green)"></div><div class="cn-line" style="background:var(--green)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 1 — FPR</div><div class="cn-ticket"><span class="tk-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1851</span><span class="tk-summary">[Señales en la nube] Migración de 10 señales</span><span class="tk-status st-ip">IN PROGRESS</span></div><div class="cn-link-tag"><span class="lt-manual">is parent of</span> desde FPR hacia épica en SP</div></div></div>
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--pb)"></div><div class="cn-line" style="background:var(--pb)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (SP)</div><div class="cn-ticket"><span class="tk-key" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;">SP-509</span><span class="tk-summary">Despliegue de Señales (10)</span><span class="tk-status st-ip">DONE</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> hacia tablero HES</div></div></div>
-          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (HES)</div><div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (HES)</div><div style="display:flex;flex-direction:column;gap:5px;">
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">HES-2647</span><span class="tk-summary">Cambios de Arq. + Errores Transporte</span><span class="tk-status st-ip">IN PROGRESS</span></div>
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">HES-3017</span><span class="tk-summary">Despliegue V1.1 - Parte 1 - 14/04</span><span class="tk-status st-ip">DONE</span></div>
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">HES-3059</span><span class="tk-summary">Tablero de Control 10 Señales</span><span class="tk-status st-ip">DONE</span></div>
           </div></div></div>
         </div>
       </div>
-      <div class="callout info" style="margin-top:12px;"><div class="callout-icon">✅</div><p>Cadena completa — FPR-1851 linkeado a SP-509 via <code>is parent of</code>, con historias en HES apuntando a SP-509 via parent nativo.</p></div>
+      <div class="callout info" style="margin-top:10px;"><div class="callout-icon">✅</div><p>FPR-1851 → SP-509 via <code>is parent of</code> · HES → SP-509 via parent nativo.</p></div>
     </div>
 
     <!-- OYO -->
@@ -944,29 +651,31 @@
         <div class="chain-body">
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--green)"></div><div class="cn-line" style="background:var(--green)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 1 — FPR</div><div class="cn-ticket"><span class="tk-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1731</span><span class="tk-summary">Recarga de sesión ante compra de Pack</span><span class="tk-status st-ip">IN PROGRESS</span></div><div class="cn-link-tag"><span class="lt-manual">is parent of</span> desde FPR hacia épicas en SOYO</div></div></div>
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--oyo)"></div><div class="cn-line" style="background:var(--oyo)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (SOYO) · épica ATV</div><div class="cn-ticket"><span class="tk-key" style="background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;">SOYO-404</span><span class="tk-summary">Refresco en compra de packs — ATV</span><span class="tk-status st-ip">IN PROGRESS</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> hacia tablero OYO</div></div></div>
-          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div><div class="cn-line" style="background:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (OYO)</div><div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div><div class="cn-line" style="background:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (OYO)</div><div style="display:flex;flex-direction:column;gap:5px;">
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">OYO-6022</span><span class="tk-summary">[ATV] Detectar a través del NOS</span><span class="tk-status st-ip">IN PROGRESS</span></div>
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">OYO-6029</span><span class="tk-summary">[ATV] RC Armado de Ids de Packs</span><span class="tk-status st-ip">IN PROGRESS</span></div>
           </div></div></div>
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--oyo)"></div><div class="cn-line" style="background:var(--oyo)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (SOYO) · épica STV</div><div class="cn-ticket"><span class="tk-key" style="background:#fdf2f8;color:#9d174d;border:1px solid #fbcfe8;">SOYO-405</span><span class="tk-summary">Refresco en compra de packs — STV</span><span class="tk-status st-ip">IN PROGRESS</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> hacia tablero WOYO</div></div></div>
-          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (WOYO)</div><div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (WOYO)</div><div style="display:flex;flex-direction:column;gap:5px;">
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">WOYO-4469</span><span class="tk-summary">[STV] WIP - Almacenar packs</span><span class="tk-status st-pend">BACKLOG</span></div>
             <div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">WOYO-4470</span><span class="tk-summary">[STV] WIP - Detectar a través</span><span class="tk-status st-pend">BACKLOG</span></div>
           </div></div></div>
         </div>
       </div>
-      <div class="callout info" style="margin-top:12px;"><div class="callout-icon">✅</div><p>Cadena completa — FPR-1731 tiene dos épicas en SOYO (una por plataforma), cada una con sus historias en OYO y WOYO respectivamente.</p></div>
+      <div class="callout info" style="margin-top:10px;"><div class="callout-icon">✅</div><p>FPR-1731 tiene dos épicas en SOYO (una por plataforma), cada una con sus historias en OYO y WOYO.</p></div>
     </div>
 
     <!-- CORE -->
     <div class="tab-content" id="tab-CORE">
       <div class="chain-wrap">
-        <div class="chain-header"><div class="ch-dot" style="background:var(--core)"></div><div class="ch-title">Plataforma Core — ejemplo pendiente</div><div class="ch-key">WIP</div></div>
+        <div class="chain-header"><div class="ch-dot" style="background:var(--core)"></div><div class="ch-title">Apificación FLOW ↔ Provisión — Flujo de MORA</div><div class="ch-key">FPR-1906</div></div>
         <div class="chain-body">
-          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">En construcción</div><div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#6b7280;border:1px solid var(--border);">CORE</span><span class="tk-summary">Estamos relevando un FPR de Core con cadena completa para usar como ejemplo. Próximamente.</span></div></div></div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--green)"></div><div class="cn-line" style="background:var(--green)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 1 — FPR</div><div class="cn-ticket"><span class="tk-key" style="background:var(--green-light);color:var(--green-dark);border:1px solid var(--green-mid);">FPR-1906</span><span class="tk-summary">[Apificación FLOW &lt;&gt; Provisión] Flujo de MORA - Implementación</span><span class="tk-status st-ref">REFINEMENT</span></div><div class="cn-link-tag"><span class="lt-manual">is parent of</span> desde FPR hacia épica en CTI2</div></div></div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:var(--core)"></div><div class="cn-line" style="background:var(--core)"></div></div><div class="cn-right"><div class="cn-tag">Nivel 2 — Intermedio (CTI2)</div><div class="cn-ticket"><span class="tk-key" style="background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe;">CTI2-???</span><span class="tk-summary">Épica de MORA en CTI2 — pendiente de linkeo</span><span class="tk-status st-pend">PENDIENTE</span></div><div class="cn-link-tag"><span class="lt-native">parent nativo</span> hacia tableros CRD2 / CCC / CRPY / COYO / MCC2</div></div></div>
+          <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#6b7280"></div></div><div class="cn-right"><div class="cn-tag">Nivel 3 — Squad (CRD2 · CCC · CRPY · COYO · MCC2)</div><div class="cn-ticket"><span class="tk-key" style="background:#f3f4f6;color:#4b5563;border:1px solid var(--border);">CRD2 / CRPY / MCC2</span><span class="tk-summary">Historias del squad — deben apuntar a la épica de CTI2</span></div></div></div>
         </div>
       </div>
-      <div class="callout warning" style="margin-top:12px;"><div class="callout-icon">🔜</div><p>El ejemplo de Core se completa en la próxima iteración del doc.</p></div>
+      <div class="callout action" style="margin-top:10px;"><div class="callout-icon">🎯</div><p><strong>Acción (Federico Zurbriggen):</strong> Crear la épica de MORA en CTI2, linkearla a FPR-1906 via <code>is parent of</code>, y verificar que las historias de los squads CORE apunten a esa épica como parent.</p></div>
     </div>
 
     <!-- HOST -->
@@ -979,40 +688,16 @@
           <div class="cn"><div class="cn-left"><div class="cn-dot" style="color:#d1d5db"></div></div><div class="cn-right"><div class="cn-tag">Nota — caso especial</div><div class="cn-ticket"><span class="tk-key" style="background:#f9fafb;color:#9ca3af;border:1px solid var(--border);">HOST</span><span class="tk-summary">HOST opera sin squads separados — la cadena termina en el nivel intermedio.</span></div></div></div>
         </div>
       </div>
-      <div class="callout action" style="margin-top:12px;"><div class="callout-icon">🎯</div><p><strong>Acción (Analía Rossi):</strong> Linkear FPR-1816 via <code>is parent of</code> a la épica en HOSTW o HOSTM.</p></div>
-    </div>
-  </section>
-
-  <hr class="divider">
-
-  <!-- 06 REFERENCIA -->
-  <section>
-    <div class="section-header">
-      <div class="section-num">6</div>
-      <h2>Referencia rápida — tableros por equipo</h2>
+      <div class="callout action" style="margin-top:10px;"><div class="callout-icon">🎯</div><p><strong>Acción (Analía Rossi):</strong> Linkear FPR-1816 via <code>is parent of</code> a la épica en HOSTW o HOSTM.</p></div>
     </div>
 
-    <table class="team-table">
-      <thead>
-        <tr><th>Equipo</th><th>Intermedio</th><th>Squads</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><div class="team-name"><div style="width:8px;height:8px;border-radius:50%;background:var(--cyc)"></div>Catálogo y Contenidos</div></td><td><span class="chip chip-green">CYC</span></td><td><span class="chip chip-grey">NSF1</span><span class="chip chip-grey">NSF2</span><span class="chip chip-grey">ENCO</span><span class="chip chip-grey">CYCEDIT</span><span class="chip chip-grey">INGD</span><span class="chip chip-grey">INGO</span><span class="chip chip-grey">FOO</span></td></tr>
-        <tr><td><div class="team-name"><div style="width:8px;height:8px;border-radius:50%;background:var(--dispo)"></div>Dispositivos</div></td><td><span class="chip chip-green">PD2</span></td><td><span class="chip chip-grey">DATV2</span><span class="chip chip-grey">STB</span></td></tr>
-        <tr><td><div class="team-name"><div style="width:8px;height:8px;border-radius:50%;background:var(--pb)"></div>Playback</div></td><td><span class="chip chip-green">SP</span></td><td><span class="chip chip-grey">FCP</span><span class="chip chip-grey">HES</span><span class="chip chip-grey">PWYS</span><span class="chip chip-grey">PLBAND</span><span class="chip chip-grey">PLBIOS</span></td></tr>
-        <tr><td><div class="team-name"><div style="width:8px;height:8px;border-radius:50%;background:var(--oyo)"></div>Oferta y Onboarding</div></td><td><span class="chip chip-green">SOYO</span></td><td><span class="chip chip-grey">BOYO</span><span class="chip chip-grey">OYO</span><span class="chip chip-grey">WOYO</span></td></tr>
-        <tr><td><div class="team-name"><div style="width:8px;height:8px;border-radius:50%;background:var(--core)"></div>Plataforma Core</div></td><td><span class="chip chip-green">CTI2</span></td><td><span class="chip chip-grey">CRD2</span><span class="chip chip-grey">CCC</span><span class="chip chip-grey">CRPY</span><span class="chip chip-grey">CRD</span><span class="chip chip-grey">MCC</span><span class="chip chip-grey">COYO</span><span class="chip chip-grey">MCC2</span><span class="chip chip-grey">FSQD</span><span class="chip chip-grey">SFC</span></td></tr>
-        <tr><td><div class="team-name"><div style="width:8px;height:8px;border-radius:50%;background:var(--host)"></div>Host</div></td><td><span class="chip chip-green">HOSTW</span><span class="chip chip-green">HOSTM</span></td><td><span style="font-size:12px;color:var(--text-muted);font-style:italic">Caso especial — opera directo desde intermedios</span></td></tr>
-
-      </tbody>
-    </table>
   </section>
 
 </main>
 
 <footer>
   <div class="footer-logo"><div class="logo-dot"></div><span>Flow Prod Ops</span></div>
-  <span>Guía de backlog · Q2 2026 · v1.0</span>
+  <span>Guía de carga de iniciativas · Q3 2026 · v1.0</span>
 </footer>
 
 <script>
